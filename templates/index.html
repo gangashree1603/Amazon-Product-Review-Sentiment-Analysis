@@ -1,0 +1,478 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ReviewSense | AI Sentiment Analysis</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: #0b1220;
+    color: #f1f5f9;
+}
+
+.navbar {
+    height: 75px;
+    padding: 0 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #202c3d;
+}
+
+.logo {
+    font-family: 'Outfit', sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.logo span {
+    color: #2dd4bf;
+}
+
+.nav-tag, .live {
+    color: #2dd4bf;
+    font-size: 12px;
+    background: #123b3b;
+    padding: 8px 14px;
+    border-radius: 30px;
+}
+
+.main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 65px 25px;
+}
+
+.intro {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.eyebrow {
+    color: #2dd4bf;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(35px, 5vw, 55px);
+    line-height: 1.15;
+    margin-bottom: 18px;
+}
+
+h1 span {
+    color: #2dd4bf;
+}
+
+.intro p {
+    color: #94a3b8;
+    line-height: 1.8;
+}
+
+.workspace {
+    max-width: 750px;
+    margin: auto;
+    background: #141f30;
+    border: 1px solid #29384d;
+    border-radius: 20px;
+    padding: 35px;
+    box-shadow: 0 25px 70px rgba(0,0,0,0.25);
+}
+
+.card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    gap: 10px;
+}
+
+.card-heading h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 22px;
+}
+
+label {
+    display: block;
+    margin-bottom: 12px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+textarea {
+    width: 100%;
+    height: 155px;
+    resize: vertical;
+    background: #0c1524;
+    border: 1px solid #34445b;
+    border-radius: 12px;
+    padding: 18px;
+    color: white;
+    font-family: inherit;
+    font-size: 15px;
+    outline: none;
+}
+
+textarea:focus {
+    border-color: #2dd4bf;
+}
+
+textarea::placeholder {
+    color: #64748b;
+}
+
+.hint {
+    color: #64748b;
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+button {
+    width: 100%;
+    margin-top: 23px;
+    padding: 15px;
+    background: #2dd4bf;
+    color: #09201f;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #5eead4;
+}
+
+.result {
+    margin-top: 25px;
+    padding: 23px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.result h3 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 24px;
+    margin: 10px 0;
+}
+
+.result p {
+    font-size: 13px;
+}
+
+.positive {
+    background: #123b30;
+    border: 1px solid #227b5c;
+    color: #6ee7b7;
+}
+
+.negative {
+    background: #3c2029;
+    border: 1px solid #854052;
+    color: #fda4af;
+}
+
+.performance {
+    margin-top: 40px;
+}
+
+.performance-heading {
+    margin-bottom: 22px;
+}
+
+.performance-heading h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 25px;
+}
+
+.performance-heading p {
+    color: #94a3b8;
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.metric {
+    background: #141f30;
+    border: 1px solid #29384d;
+    border-radius: 13px;
+    padding: 22px 12px;
+    text-align: center;
+}
+
+.metric h3 {
+    color: #2dd4bf;
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.metric p {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.matrix-card {
+    margin-top: 25px;
+    background: #141f30;
+    border: 1px solid #29384d;
+    border-radius: 16px;
+    padding: 28px;
+}
+
+.matrix-card h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.matrix-card > p {
+    color: #94a3b8;
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+.matrix {
+    display: grid;
+    grid-template-columns: 110px 1fr 1fr;
+    gap: 8px;
+    max-width: 500px;
+    margin: auto;
+    text-align: center;
+}
+
+.matrix div {
+    padding: 17px 8px;
+    border-radius: 8px;
+    background: #0c1524;
+}
+
+.matrix .matrix-label {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.matrix .matrix-value {
+    background: #123b3b;
+    color: #5eead4;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.matrix .matrix-error {
+    background: #3c2029;
+    color: #fda4af;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.matrix-note {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 12px;
+    margin-top: 20px;
+}
+
+footer {
+    text-align: center;
+    color: #64748b;
+    font-size: 12px;
+    padding: 30px 15px;
+    border-top: 1px solid #202c3d;
+    line-height: 1.8;
+}
+
+@media(max-width: 650px) {
+    .metrics {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .workspace {
+        padding: 22px;
+    }
+
+    .main {
+        padding: 45px 16px;
+    }
+
+    .matrix {
+        grid-template-columns: 85px 1fr 1fr;
+    }
+}
+
+@media(max-width: 380px) {
+    .card-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">Review<span>Sense.</span></div>
+    <div class="nav-tag">AI POWERED ANALYSIS</div>
+</nav>
+
+<main class="main">
+
+<section class="intro">
+    <div class="eyebrow">MACHINE LEARNING PROJECT</div>
+
+    <h1>Understand every<br>
+        review with <span>AI.</span>
+    </h1>
+
+    <p>
+        An intelligent sentiment analysis system that identifies
+        <br>the sentiment behind Amazon product reviews.
+    </p>
+</section>
+
+<section class="workspace">
+
+    <div class="card-heading">
+        <h2>Analyze a Review</h2>
+        <div class="live">● MODEL ACTIVE</div>
+    </div>
+
+    <form method="POST">
+
+        <label for="review">PRODUCT REVIEW</label>
+
+        <textarea
+            id="review"
+            name="review"
+            placeholder="Write or paste an Amazon product review here..."
+            required>{{ review }}</textarea>
+
+        <div class="hint">
+            Enter a product review to predict its sentiment.
+        </div>
+
+        <button type="submit">
+            Analyze Sentiment →
+        </button>
+
+    </form>
+
+    {% if prediction %}
+
+    <div class="result {{ prediction|lower }}">
+
+        <p>ANALYSIS RESULT</p>
+
+        <h3>
+            {% if prediction == "Positive" %}
+                ☺ Positive Sentiment
+            {% else %}
+                ☹ Negative Sentiment
+            {% endif %}
+        </h3>
+
+        <p>
+            {% if prediction == "Positive" %}
+                This review expresses a positive opinion.
+            {% else %}
+                This review expresses a negative opinion.
+            {% endif %}
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</section>
+
+<section class="performance">
+
+    <div class="performance-heading">
+        <h2>Model Performance</h2>
+        <p>Evaluation results on the held-out test sample.</p>
+    </div>
+
+    <div class="metrics">
+
+        <div class="metric">
+            <h3>{{ accuracy }}</h3>
+            <p>Accuracy</p>
+        </div>
+
+        <div class="metric">
+            <h3>{{ precision }}</h3>
+            <p>Precision</p>
+        </div>
+
+        <div class="metric">
+            <h3>{{ recall }}</h3>
+            <p>Recall</p>
+        </div>
+
+        <div class="metric">
+            <h3>{{ f1_score }}</h3>
+            <p>F1 Score</p>
+        </div>
+
+    </div>
+
+    <div class="matrix-card">
+
+        <h2>Confusion Matrix</h2>
+        <p>Actual labels compared with predicted labels.</p>
+
+        <div class="matrix">
+
+            <div></div>
+            <div class="matrix-label">Predicted Negative</div>
+            <div class="matrix-label">Predicted Positive</div>
+
+            <div class="matrix-label">Actual Negative</div>
+            <div class="matrix-value">{{ confusion_matrix[0][0] }}</div>
+            <div class="matrix-error">{{ confusion_matrix[0][1] }}</div>
+
+            <div class="matrix-label">Actual Positive</div>
+            <div class="matrix-error">{{ confusion_matrix[1][0] }}</div>
+            <div class="matrix-value">{{ confusion_matrix[1][1] }}</div>
+
+        </div>
+
+        <div class="matrix-note">
+            Total evaluated reviews: 10,000
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+    ReviewSense · Amazon Product Review Sentiment Analysis
+    <br>
+    Built with Python, Flask & Machine Learning
+</footer>
+
+</body>
+</html>
